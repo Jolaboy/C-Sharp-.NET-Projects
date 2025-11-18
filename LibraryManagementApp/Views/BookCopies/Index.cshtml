@@ -1,0 +1,36 @@
+﻿@model IEnumerable<LibraryManagementApp.Models.BookCopy>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+@*
+    View: BookCopies/Index
+    Purpose: Lists book copies and shows Book and Branch IDs; card UI conversion applied.
+*@(
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<div class="row row-cols-1 row-cols-md-2 g-3 mt-3">
+@foreach (var item in Model) {
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">BookCopy</h5>
+                <p class="card-text mb-1"><strong>Copies:</strong> @item.Number_of_Copies</p>
+                <p class="card-text mb-1"><strong>Book ID:</strong> @(item.Book != null ? item.Book.BookID.ToString() : "-")</p>
+                <p class="card-text mb-1"><strong>Branch ID:</strong> @(item.Branch != null ? item.Branch.BranchID.ToString() : "-")</p>
+            </div>
+            <div class="card-footer bg-transparent border-top-0">
+                <a asp-action="Edit" asp-route-bookId="@item.BookID" asp-route-branchId="@item.BranchID" class="btn btn-sm btn-outline-primary me-2">Edit</a>
+                <a asp-action="Details" asp-route-bookId="@item.BookID" asp-route-branchId="@item.BranchID" class="btn btn-sm btn-outline-secondary me-2">Details</a>
+                <a asp-action="Delete" asp-route-bookId="@item.BookID" asp-route-branchId="@item.BranchID" class="btn btn-sm btn-outline-danger">Delete</a>
+            </div>
+        </div>
+    </div>
+}
+</div>

@@ -1,0 +1,48 @@
+﻿@model LibraryManagementApp.Models.BookLoan
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>BookLoan</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.DateOut)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.DateOut)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.DateDue)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.DateDue)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Book)
+        </dt>
+        <dd class = "col-sm-10">
+            @(Model.Book != null ? Model.Book.BookID.ToString() : "-")
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Branch)
+        </dt>
+        <dd class = "col-sm-10">
+            @(Model.Branch != null ? Model.Branch.BranchID.ToString() : "-")
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Borrower)
+        </dt>
+        <dd class = "col-sm-10">
+            @(Model.Borrower != null ? Model.Borrower.BorrowerName : "-")
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-bookId="@Model.BookID" asp-route-branchId="@Model.BranchID" asp-route-cardNo="@Model.CardNo">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

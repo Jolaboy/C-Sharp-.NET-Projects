@@ -1,0 +1,79 @@
+# Build output
+/bin/
+/obj/
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.sln.cache
+
+# Rider
+.idea/
+*.sln.iml
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Publish outputs
+**/publish/
+*.Publish.xml
+
+# NuGet
+*.nupkg
+# The packages folder can be ignored because of PackageReference
+**/packages/
+
+# EF Migrations (keep migrations folder, but ignore model snapshot build artifacts)
+**/*.Designer.cs
+
+# Visual Studio Code
+.vscode/
+
+# Node/npm
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Logs
+*.log
+
+# User-specific files
+*.psess
+*.vsp
+*.pdb
+
+# OS generated
+.DS_Store
+Thumbs.db
+
+# OneDrive and temp files
+~$*
+~*.*
+
+# Executables and apphost
+*.exe
+*.dll
+
+# JetBrains Rider caches
+.idea/
+*.sln.iml
+
+# Ignore publish and deployment folders
+.publish/*
+
+# Ignore generated Razor view files
+**/Views/**/obj/
+
+# Ignore secrets file (if used)
+secrets.json
+
+# Optional: ignore database files used for local testing
+*.mdf
+*.ldf
+
+# End of file

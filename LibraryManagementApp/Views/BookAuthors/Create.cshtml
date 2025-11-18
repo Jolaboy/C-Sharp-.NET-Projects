@@ -1,0 +1,40 @@
+﻿@*
+    View: BookAuthors/Create
+    Purpose: Renders form to link a Book to an Author (BookAuthor relationship).
+*@
+
+@model LibraryManagementApp.Models.BookAuthor
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>BookAuthor</h4>
+        <hr />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="BookID" class="form-label"></label>
+            <select asp-for="BookID" class ="form-control w-50" asp-items="ViewBag.BookID"></select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="AuthorName" class="form-label"></label>
+            <input asp-for="AuthorName" class="form-control w-50" />
+            <span asp-validation-for="AuthorName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Create</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

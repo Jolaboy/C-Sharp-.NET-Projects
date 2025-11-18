@@ -1,0 +1,110 @@
+﻿@*
+    View: BookLoans/Create
+    Purpose: Presents the form to create a new BookLoan record. The form posts to the BookLoansController Create action.
+    Notes:
+      - Uses anti-forgery token for security.
+      - Controller populates ViewData/ViewBag for Book, Branch, and Borrower selects.
+      - Server-side validation ensures selected foreign keys exist before saving.
+*@
+
+@model LibraryManagementApp.Models.BookLoan
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>BookLoan</h4>
+        <hr />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="BookID" class="form-label"></label>
+            <select asp-for="BookID" class ="form-control w-50" asp-items="ViewBag.BookID"></select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="BranchID" class="form-label"></label>
+            <select asp-for="BranchID" class ="form-control w-50" asp-items="ViewBag.BranchID"></select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="CardNo" class="form-label"></label>
+            <select asp-for="CardNo" id="cardNoSelect" class="form-control w-50" asp-items="ViewBag.BorrowerList"></select>
+            <span asp-validation-for="CardNo" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Borrower Name</label>
+            <input id="borrowerName" class="form-control w-50" readonly />
+        </div>
+        <div class="mb-3">
+            <label asp-for="DateOut" class="form-label"></label>
+            <input asp-for="DateOut" id="dateOut" type="datetime-local" class="form-control w-50" />
+            <span asp-validation-for="DateOut" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="DateDue" class="form-label"></label>
+            <input asp-for="DateDue" id="dateDue" type="datetime-local" class="form-control w-50" />
+            <span asp-validation-for="DateDue" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Create</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </div>
+    </div>
+</form>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        (function(){
+            // borrower map injected by controller using System.Text.Json
+            var borrowerMap = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.BorrowerMap ?? new Dictionary<int,string>()));
+
+            function setBorrowerName(cardNo) {
+                // cardNo may be string; normalize to number key
+                var key = cardNo;
+                if (typeof cardNo === 'string' && cardNo !== '') {
+                    key = parseInt(cardNo, 10);
+                }
+                var name = borrowerMap[key];
+                var el = document.getElementById('borrowerName');
+                if (el) el.value = name || '';
+            }
+
+            function toLocalDateTimeInputValue(date) {
+                var d = new Date(date);
+                // adjust for timezone so input shows correct local time
+                d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+                return d.toISOString().slice(0,16);
+            }
+
+            var select = document.getElementById('cardNoSelect');
+            if (select) {
+                select.addEventListener('change', function(){ setBorrowerName(this.value); });
+                // set initial value
+                setBorrowerName(select.value);
+            }
+
+            // default dates if not set by model
+            var dateOutEl = document.getElementById('dateOut');
+            var dateDueEl = document.getElementById('dateDue');
+            try {
+                if (dateOutEl && !dateOutEl.value) {
+                    dateOutEl.value = toLocalDateTimeInputValue(new Date());
+                }
+                if (dateDueEl && !dateDueEl.value) {
+                    var due = new Date();
+                    due.setDate(due.getDate() + 14);
+                    dateDueEl.value = toLocalDateTimeInputValue(due);
+                }
+            } catch (e) { console && console.warn && console.warn(e); }
+        })();
+    </script>
+}

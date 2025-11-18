@@ -1,0 +1,193 @@
+﻿@*
+    Layout file for the application.
+    This shared layout defines the overall page chrome used by all views:
+      - <head> section: meta, stylesheet includes
+      - <header>: top navigation bar
+      - left aside: quick links for creating common entities (visible on large screens)
+      - main: where individual views are rendered via @RenderBody()
+      - footer and site scripts
+    Developers: update styles and scripts in wwwroot and include here as needed.
+*@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - LibraryManagement</title>
+
+    @* Bootstrap (local package) used for layout and components *@
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    @* Font Awesome for icons (CDN) *@
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="" crossorigin="anonymous" />
+
+    @* site.css and custom.css are where project-specific styles live *@
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/custom.css" asp-append-version="true" />
+    @* Ensure quick-create / home hero styles are available globally for the aside quick links *@
+    <link rel="stylesheet" href="~/css/home-hero.css" asp-append-version="true" />
+</head>
+
+<body class="bg-light">
+    <header>
+        @* Main navigation bar at the top of every page *@
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+            <div class="container-fluid">
+                @* Brand link - returns to home/index *@
+                <a class="navbar-brand d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-book-open me-2"></i>
+                    <span>LibraryManagement</span>
+                </a>
+
+                @* Mobile hamburger toggler for collapsed nav *@
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    @* Primary navigation links. Keep in sync with controllers/actions. *@
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Books" asp-action="Index">Books</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Publishers" asp-action="Index">Publishers</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Borrowers" asp-action="Index">Borrowers</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="LibraryBranches" asp-action="Index">Branches</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="BookCopies" asp-action="Index">Copies</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="BookLoans" asp-action="Index">Loans</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="BookAuthors" asp-action="Index">Authors</a></li>
+                    </ul>
+
+                    @* Simple search form that posts to Books Index (search handled by that action). *@
+                    <form class="d-flex me-3" role="search" method="get" asp-controller="Books" asp-action="Index">
+                        <input class="form-control form-control-sm me-2" type="search" placeholder="Search books" aria-label="Search" name="search" />
+                        <button class="btn btn-sm btn-light" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </form>
+
+                    @* User area: Help link and user dropdown. Replace with real auth when available. *@
+                    <div class="d-flex align-items-center">
+                        <a class="btn btn-outline-light btn-sm me-2" asp-controller="Home" asp-action="Privacy">Help</a>
+                        <div class="dropdown">
+                            <button class="btn btn-light btn-sm dropdown-toggle" type="button" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fa-solid fa-user"></i> Admin
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+                                <li><a class="dropdown-item" href="#">Profile</a></li>
+                                <li><a class="dropdown-item" href="#">Settings</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><a class="dropdown-item" href="#">Sign out</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    @*
+        Page layout container:
+        - left aside contains quick-create links and is hidden on small screens (d-none d-lg-block)
+        - main renders the view content via @RenderBody()
+    *@
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <aside class="col-lg-2 d-none d-lg-block">
+                @* Sticky card containing quick-create cards for common actions. Uses styles from home-hero.css *@
+                <div class="card sticky-top" style="top:1rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);">
+                    <div class="card-body p-3">
+                        <h6 class="card-title mb-3">Quick Links</h6>
+
+                        <a asp-controller="Books" asp-action="Create" class="quick-create-item d-flex align-items-center mb-2" aria-label="New Book">
+                            <div class="qc-icon me-3" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m8-9a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v9a1 1 0 0 0 1 1h14" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="fw-bold">New Book</div>
+                                <div class="text-muted small">Add a book to the catalog</div>
+                            </div>
+                            <div class="ms-auto">
+                                <span class="btn btn-sm btn-primary">New</span>
+                            </div>
+                        </a>
+
+                        <a asp-controller="Publishers" asp-action="Create" class="quick-create-item d-flex align-items-center mb-2" aria-label="New Publisher">
+                            <div class="qc-icon me-3" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M5 7v13h14V7" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="fw-bold">New Publisher</div>
+                                <div class="text-muted small">Create a publisher entry</div>
+                            </div>
+                            <div class="ms-auto">
+                                <span class="btn btn-sm btn-primary">New</span>
+                            </div>
+                        </a>
+
+                        <a asp-controller="Borrowers" asp-action="Create" class="quick-create-item d-flex align-items-center" aria-label="New Borrower">
+                            <div class="qc-icon me-3" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-8 2-8 6h16c0-4-4-6-8-6z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="fw-bold">New Borrower</div>
+                                <div class="text-muted small">Register a library patron</div>
+                            </div>
+                            <div class="ms-auto">
+                                <span class="btn btn-sm btn-primary">New</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="col-lg-10">
+                <div class="px-2">
+                    @* TempData used to display success messages after redirects. *@
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    @* Render the body of the current view here. *@
+                    @RenderBody()
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <footer class="border-top mt-4 bg-white">
+        @* Simple footer with copyright and build info. *@
+        <div class="container py-3 d-flex justify-content-between small">
+            <div>&copy; @DateTime.Now.Year - LibraryManagementApp</div>
+            <div>Built with <i class="fa-solid fa-heart text-danger"></i> using .NET</div>
+        </div>
+    </footer>
+
+    @* Scripts: jQuery and Bootstrap bundle loaded from local lib folder *@
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        // highlight active nav link based on current pathname
+        (function(){
+            try {
+                var path = window.location.pathname.toLowerCase();
+                document.querySelectorAll('.navbar-nav .nav-link').forEach(function(el){
+                    var href = el.getAttribute('href') || '';
+                    if (href && path.indexOf(href.toLowerCase()) !== -1) el.classList.add('active');
+                });
+            } catch(e){}
+        })();
+    </script>
+
+    @* Allow pages to inject additional scripts via the Scripts section *@
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

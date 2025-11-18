@@ -1,0 +1,35 @@
+﻿@*
+    View: Borrowers/Index
+    Purpose: Lists borrowers using a card UI with quick actions.
+*@
+
+@model IEnumerable<LibraryManagementApp.Models.Borrower>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<div class="row row-cols-1 row-cols-md-2 g-3 mt-3">
+@foreach (var item in Model) {
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">@item.BorrowerName</h5>
+                <p class="card-text mb-1"><strong>Address:</strong> @item.BorrowerAddress</p>
+                <p class="card-text mb-1"><strong>Phone:</strong> @item.Phone</p>
+            </div>
+            <div class="card-footer bg-transparent border-top-0">
+                <a asp-action="Edit" asp-route-id="@item.CardNo" class="btn btn-sm btn-outline-primary me-2">Edit</a>
+                <a asp-action="Details" asp-route-id="@item.CardNo" class="btn btn-sm btn-outline-secondary me-2">Details</a>
+                <a asp-action="Delete" asp-route-id="@item.CardNo" class="btn btn-sm btn-outline-danger">Delete</a>
+            </div>
+        </div>
+    </div>
+}
+</div>

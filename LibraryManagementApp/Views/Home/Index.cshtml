@@ -1,0 +1,161 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<link rel="stylesheet" href="~/css/home-hero.css" asp-append-version="true" />
+
+<section class="hero">
+    <div class="hero-content text-center">
+        <div class="hero-card">
+            <h1 class="display-4 mb-2">Library Management App</h1>
+            <p class="lead mb-3">Manage books, borrowers, branches and loans with a clean, modern UI.</p>
+
+            <div class="quick-cards" role="list" aria-label="Quick actions">
+                <a asp-controller="Books" asp-action="Index" class="quick-card" role="listitem" aria-label="Manage books">
+                    <div class="d-flex align-items-start gap-3 w-100">
+                        <div class="qc-icon" aria-hidden="true">
+                            <!-- book icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="color:#fff">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m8-9a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v9a1 1 0 0 0 1 1h14" />
+                            </svg>
+                        </div>
+                        <div class="flex-grow-1 text-start">
+                            <div class="qc-title">Books</div>
+                            <div class="qc-desc">Browse and manage your catalog.</div>
+                        </div>
+                    </div>
+                    <div class="qc-action mt-2">
+                        <span class="btn btn-sm btn-light">Open</span>
+                    </div>
+                </a>
+
+                <a asp-controller="Borrowers" asp-action="Index" class="quick-card" role="listitem" aria-label="Manage borrowers">
+                    <div class="d-flex align-items-start gap-3 w-100">
+                        <div class="qc-icon" aria-hidden="true">
+                            <!-- person icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="color:#fff">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11c1.657 0 3-1.567 3-3.5S17.657 4 16 4s-3 1.567-3 3.5S14.343 11 16 11zM6 20v-1a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4v1" />
+                            </svg>
+                        </div>
+                        <div class="flex-grow-1 text-start">
+                            <div class="qc-title">Borrowers</div>
+                            <div class="qc-desc">Manage library patrons and contact info.</div>
+                        </div>
+                    </div>
+                    <div class="qc-action mt-2">
+                        <span class="btn btn-sm btn-outline-light">Open</span>
+                    </div>
+                </a>
+
+                <a asp-controller="BookLoans" asp-action="Index" class="quick-card" role="listitem" aria-label="Manage loans">
+                    <div class="d-flex align-items-start gap-3 w-100">
+                        <div class="qc-icon" aria-hidden="true">
+                            <!-- calendar icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="color:#fff">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3M3 11h18M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z" />
+                            </svg>
+                        </div>
+                        <div class="flex-grow-1 text-start">
+                            <div class="qc-title">Loans</div>
+                            <div class="qc-desc">Track checkouts and due dates.</div>
+                        </div>
+                    </div>
+                    <div class="qc-action mt-2">
+                        <span class="btn btn-sm btn-outline-light">Open</span>
+                    </div>
+                </a>
+
+                <a asp-controller="LibraryBranches" asp-action="Index" class="quick-card" role="listitem" aria-label="Manage branches">
+                    <div class="d-flex align-items-start gap-3 w-100">
+                        <div class="qc-icon" aria-hidden="true">
+                            <!-- building icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="color:#fff">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14M9 21V10m6 11V10" />
+                            </svg>
+                        </div>
+                        <div class="flex-grow-1 text-start">
+                            <div class="qc-title">Branches</div>
+                            <div class="qc-desc">View and manage branch locations.</div>
+                        </div>
+                    </div>
+                    <div class="qc-action mt-2">
+                        <span class="btn btn-sm btn-outline-light">Open</span>
+                    </div>
+                </a>
+            </div>
+
+            <p class="mt-4 text-white small fw-bold">Tip: Use the quick links to jump to the main sections.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Links: New items -->
+<div class="container my-4 d-lg-none">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <h3 class="mb-3">Quick Links</h3>
+            <div class="row g-3">
+                <div class="col-12 col-sm-6 col-md-4">
+                    <a asp-controller="Books" asp-action="Create" class="card text-decoration-none text-body shadow-sm h-100">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="qc-icon" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m8-9a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v9a1 1 0 0 0 1 1h14" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">New Book</div>
+                                    <div class="text-muted small">Add a book to the catalog</div>
+                                </div>
+                            </div>
+                            <div class="mt-3 ms-auto">
+                                <span class="btn btn-sm btn-primary">Create</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4">
+                    <a asp-controller="Publishers" asp-action="Create" class="card text-decoration-none text-body shadow-sm h-100">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="qc-icon" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M5 7v13h14V7" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">New Publisher</div>
+                                    <div class="text-muted small">Create a publisher entry</div>
+                                </div>
+                            </div>
+                            <div class="mt-3 ms-auto">
+                                <span class="btn btn-sm btn-primary">Create</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4">
+                    <a asp-controller="Borrowers" asp-action="Create" class="card text-decoration-none text-body shadow-sm h-100">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="qc-icon" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-8 2-8 6h16c0-4-4-6-8-6z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">New Borrower</div>
+                                    <div class="text-muted small">Register a library patron</div>
+                                </div>
+                            </div>
+                            <div class="mt-3 ms-auto">
+                                <span class="btn btn-sm btn-primary">Create</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

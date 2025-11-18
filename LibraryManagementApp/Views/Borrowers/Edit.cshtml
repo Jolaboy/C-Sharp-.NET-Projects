@@ -1,0 +1,45 @@
+﻿@model LibraryManagementApp.Models.Borrower
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<form asp-action="Edit" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>Borrower</h4>
+        <hr />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="CardNo" />
+
+        <div class="mb-3">
+            <label asp-for="BorrowerName" class="form-label"></label>
+            <input asp-for="BorrowerName" class="form-control w-50" />
+            <span asp-validation-for="BorrowerName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="BorrowerAddress" class="form-label"></label>
+            <input asp-for="BorrowerAddress" class="form-control w-50" />
+            <span asp-validation-for="BorrowerAddress" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Phone" class="form-label"></label>
+            <input asp-for="Phone" class="form-control w-50" />
+            <span asp-validation-for="Phone" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

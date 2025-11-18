@@ -1,0 +1,43 @@
+﻿@*
+    View: BookCopies/Create
+    Purpose: Renders form to add or update number of copies for a book at a branch.
+*@
+
+@model LibraryManagementApp.Models.BookCopy
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>BookCopy</h4>
+        <hr />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="BookID" class="form-label"></label>
+            <select asp-for="BookID" class="form-control w-50" asp-items="ViewBag.BookID"></select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="BranchID" class="form-label"></label>
+            <select asp-for="BranchID" class="form-control w-50" asp-items="ViewBag.BranchID"></select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Number_of_Copies" class="form-label"></label>
+            <input asp-for="Number_of_Copies" class="form-control w-50" />
+            <span asp-validation-for="Number_of_Copies" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Create</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,74 @@
+﻿@*
+    View: BookLoans/Index
+    Purpose: List BookLoan records using a card-based UI. Supports opening edit modal via AJAX.
+*@
+
+@model IEnumerable<LibraryManagementApp.Models.BookLoan>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<div class="row row-cols-1 row-cols-md-2 g-3 mt-3">
+@foreach (var item in Model) {
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Loan</h5>
+                <p class="card-text mb-1"><strong>Date Out:</strong> <span class="loan-dateout">@item.DateOut.ToString("g")</span></p>
+                <p class="card-text mb-1"><strong>Date Due:</strong> <span class="loan-duedate">@item.DateDue.ToString("g")</span></p>
+                <p class="card-text mb-1"><strong>Book ID:</strong> @(item.Book != null ? item.Book.BookID.ToString() : "-")</p>
+                <p class="card-text mb-1"><strong>Branch ID:</strong> @(item.Branch != null ? item.Branch.BranchID.ToString() : "-")</p>
+                <p class="card-text mb-1"><strong>Borrower:</strong> <span class="loan-borrower">@(item.Borrower != null ? item.Borrower.BorrowerName : "-")</span></p>
+            </div>
+            <div class="card-footer bg-transparent border-top-0">
+                <button class="btn btn-sm btn-outline-primary me-2 open-edit-modal" data-bookid="@item.BookID" data-branchid="@item.BranchID" data-cardno="@item.CardNo">Edit</button>
+                <a asp-action="Details" asp-route-bookId="@item.BookID" asp-route-branchId="@item.BranchID" asp-route-cardNo="@item.CardNo" class="btn btn-sm btn-outline-secondary me-2">Details</a>
+                <a asp-action="Delete" asp-route-bookId="@item.BookID" asp-route-branchId="@item.BranchID" asp-route-cardNo="@item.CardNo" class="btn btn-sm btn-outline-danger">Delete</a>
+            </div>
+        </div>
+    </div>
+}
+</div>
+
+<!-- Modal container -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <!-- Partial will be loaded here -->
+    </div>
+  </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function(){
+            function loadEditModal(bookId, branchId, cardNo){
+                var url = '/BookLoans/Edit?bookId=' + bookId + '&branchId=' + branchId + '&cardNo=' + cardNo + '&modal=true';
+                fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then(function(resp){
+                    return resp.text();
+                }).then(function(html){
+                    var modalEl = document.getElementById('editModal');
+                    modalEl.querySelector('.modal-content').innerHTML = html;
+                    var modal = new bootstrap.Modal(modalEl);
+                    modal.show();
+                });
+            }
+
+            document.querySelectorAll('.open-edit-modal').forEach(function(btn){
+                btn.addEventListener('click', function(){
+                    var bookId = btn.getAttribute('data-bookid');
+                    var branchId = btn.getAttribute('data-branchid');
+                    var cardNo = btn.getAttribute('data-cardno');
+                    loadEditModal(bookId, branchId, cardNo);
+                });
+            });
+        })();
+    </script>
+}
